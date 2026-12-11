@@ -14,7 +14,7 @@ export function useServices() {
         "Kurir motor berboks insulasi dan van berpendingin menjemput ke lokasi Anda. Suhu dicatat tiap 5 menit dan bisa dipantau pelanggan.",
         "Insulated-box riders and reefer vans pick up at your door. Temperature is logged every 5 minutes and visible to your customer.",
       ),
-      price: t("mulai Rp14.000 / kiriman", "from Rp14,000 / shipment"),
+      price: t("Mulai Rp14.000 / kiriman", "From Rp14,000 / shipment"),
       points: [t("Beku −18°C · Dingin 2–8°C", "Frozen −18°C · Chilled 2–8°C"), t("Jemput gratis min. 3 paket", "Free pickup from 3 parcels"), t("Garansi suhu atau uang kembali", "Temperature guarantee or refund")],
     },
     {
@@ -25,7 +25,7 @@ export function useServices() {
         "Titip stok di hub Cakung dengan sistem FEFO. Cocok untuk produsen rumahan yang freezer-nya sudah penuh.",
         "Keep stock at our Cakung hub under FEFO rotation. Ideal for home producers whose freezers are full.",
       ),
-      price: t("mulai Rp350.000 / rak / bulan", "from Rp350,000 / shelf / month"),
+      price: t("Mulai Rp350.000 / rak / bulan", "From Rp350,000 / shelf / month"),
       points: [t("Bayar bulanan, bisa berhenti kapan saja", "Pay monthly, cancel anytime"), t("Stok terpantau lewat dasbor", "Stock visible on a dashboard"), t("Genset cadangan 24 jam", "24-hour backup generator")],
     },
     {
@@ -47,8 +47,10 @@ export function useServices() {
         "Truk reefer konsolidasi rute Jakarta–Bandung dan Jakarta–Semarang, sehingga UMKM tidak perlu sewa satu truk penuh.",
         "Consolidated reefer trucks on Jakarta–Bandung and Jakarta–Semarang routes, so MSMEs never rent a whole truck.",
       ),
-      price: t("mulai Rp6.500 / kg", "from Rp6,500 / kg"),
+      price: t("Mulai Rp6.500 / kg", "From Rp6,500 / kg"),
       points: [t("Minimum 10 kg", "Minimum 10 kg"), t("Berangkat Selasa, Kamis, Sabtu", "Departs Tue, Thu, Sat"), t("Asuransi barang opsional", "Optional cargo insurance")],
     },
   ];
 }
+
+

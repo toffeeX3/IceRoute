@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import storageImg from "@/assets/cold-storage.jpg";
 import { ContactForm, formField } from "@/components/site/ContactForm";
@@ -42,6 +43,25 @@ function Page() {
     { p: "Physical Evidence", d: t("Armada berlogo, boks bersegel, label suhu, dan grafik suhu di halaman lacak.", "Branded fleet, sealed boxes, temperature labels and the tracking-page temperature chart.") },
   ];
 
+  const [selectedService, setSelectedService] = useState("IceRoute Express");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const layananParam = params.get("layanan");
+    if (layananParam) {
+      setSelectedService(layananParam);
+      const timer = window.setTimeout(() => {
+        document.getElementById("form-kontak")?.scrollIntoView({ behavior: "smooth" });
+      }, 150);
+      return () => window.clearTimeout(timer);
+    }
+  }, []);
+
+  const handleSelectService = (serviceName: string) => {
+    setSelectedService(serviceName);
+    document.getElementById("form-kontak")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <>
       <section className="relative isolate overflow-hidden text-primary-foreground">
@@ -61,18 +81,27 @@ function Page() {
       <Block eyebrow={t("Katalog", "Catalogue")} title={t("Layanan kami", "Our services")}>
         <div className="grid gap-5 md:grid-cols-2">
           {services.map((s) => (
-            <Card key={s.name}>
-              <div className="flex items-start gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-navy text-sky"><s.Icon className="size-6" /></span>
-                <div className="min-w-0">
-                  <h4 className="text-xl font-bold">{s.name}</h4>
-                  <div className="mt-1 flex flex-wrap items-center gap-2"><p className="price-pop text-sm font-bold text-ring">{s.price}</p><SimBadge /></div>
+            <Card key={s.name} className="flex flex-col justify-between transition hover:border-sky hover:shadow-md">
+              <div>
+                <div className="flex items-start gap-4">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-navy text-sky"><s.Icon className="size-6" /></span>
+                  <div className="min-w-0">
+                    <h4 className="text-xl font-bold">{s.name}</h4>
+                    <div className="mt-1 flex flex-wrap items-center gap-2"><p className="price-pop text-sm font-bold text-ring">{s.price}</p><SimBadge /></div>
+                  </div>
                 </div>
+                <p className="mt-4 text-sm text-muted-foreground">{s.desc}</p>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {s.points.map((p) => (<li key={p} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-success" />{p}</li>))}
+                </ul>
               </div>
-              <p className="mt-4 text-sm text-muted-foreground">{s.desc}</p>
-              <ul className="mt-4 space-y-2 text-sm">
-                {s.points.map((p) => (<li key={p} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-success" />{p}</li>))}
-              </ul>
+              <button
+                type="button"
+                onClick={() => handleSelectService(s.name)}
+                className="mt-5 w-fit border-t border-border/60 pt-3 text-left text-xs font-semibold text-navy hover:text-ring"
+              >
+                {t("Minta penawaran layanan ini →", "Request quote for this service →")}
+              </button>
             </Card>
           ))}
         </div>
@@ -219,25 +248,52 @@ function Page() {
         </div>
       </Block>
 
-      <Block id="form-kontak" title={t("Minta penawaran", "Request a quote")} desc={t("Isi form ini, tim kami membalas dalam satu hari kerja.", "Fill in this form and our team replies within one business day.")}>
+      <Block
+        id="form-kontak"
+        title={t("Minta penawaran", "Request a quote")}
+        desc={t(
+          "Isi form ini, tim kami membalas dalam satu hari kerja.",
+          "Fill in this form and our team replies within one business day.",
+        )}
+      >
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <Card>
             <ContactForm
-              subject="Permintaan penawaran — Layanan & Tarif"
+              subject={`Permintaan penawaran — ${selectedService}`}
               extra={
-                <label className="grid gap-1.5 text-sm font-medium">
-                  {t("Layanan yang diminati", "Service of interest")}
-                  <select name="layanan" className={formField} defaultValue="IceRoute Express">
-                    {services.map((s) => (<option key={s.name}>{s.name}</option>))}
-                  </select>
-                </label>
+                <>
+                  <input type="hidden" name="layanan" value={selectedService} />
+                  <label className="grid gap-1.5 text-sm font-medium">
+                    {t("Layanan yang diminati", "Service of interest")}
+                    <select
+                      value={selectedService}
+                      onChange={(e) => setSelectedService(e.target.value)}
+                      className={formField}
+                    >
+                      {services.map((s) => (
+                        <option key={s.name} value={s.name}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </>
               }
             />
           </Card>
           <Card className="bg-navy text-primary-foreground">
-            <h4 className="text-lg font-bold">{t("Butuh jawaban cepat?", "Need a quick answer?")}</h4>
-            <p className="mt-2 text-sm text-primary-foreground/80">{t("Lihat semua cara menghubungi kami, termasuk alamat hub dan peta.", "See every way to reach us, including the hub address and map.")}</p>
-            <Link to="/hubungi-kami" className={btnPrimary + " mt-5"}>{t("Hubungi Kami", "Contact Us")}</Link>
+            <h4 className="text-lg font-bold">
+              {t("Butuh jawaban cepat?", "Need a quick answer?")}
+            </h4>
+            <p className="mt-2 text-sm text-primary-foreground/80">
+              {t(
+                "Lihat semua cara menghubungi kami, termasuk alamat hub dan peta.",
+                "See every way to reach us, including the hub address and map.",
+              )}
+            </p>
+            <Link to="/hubungi-kami" className={btnPrimary + " mt-5"}>
+              {t("Hubungi Kami", "Contact Us")}
+            </Link>
           </Card>
         </div>
       </Block>

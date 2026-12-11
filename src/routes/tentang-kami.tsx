@@ -87,7 +87,7 @@ function Page() {
             const bios = [
               t("Strategi, pendanaan, dan hubungan mitra. Lulusan Manajemen.", "Strategy, fundraising and partner relations. Management graduate."),
               t("Operasi hub, armada, dan mutu suhu. Lulusan Teknik Industri.", "Hub operations, fleet and temperature quality. Industrial Engineering graduate."),
-              t("Merek, akuisisi mitra, dan komunitas UMKM. Lulusan Ilmu Komunikasi.", "Brand, partner acquisition and MSME community. Communications graduate."),
+              t("NIM 1721626057", "Brand, partner acquisition and MSME community. Communications graduate."),
               t("Keuangan, pajak, dan pengelolaan SDM. Lulusan Akuntansi.", "Finance, tax and people management. Accounting graduate."),
               t("Sistem pelacakan, sensor suhu, dan aplikasi. Lulusan Informatika.", "Tracking system, temperature sensors and apps. Informatics graduate."),
             ];

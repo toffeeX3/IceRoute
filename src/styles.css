@@ -427,3 +427,47 @@ tbody tr:hover {
     translate: 0 0;
   }
 }
+
+html.dark body {
+  background-color: #0b1220;
+  color: #f1f5f9;
+}
+
+html.dark .bg-background,
+html.dark .bg-white {
+  background-color: #111c33 !important;
+  color: #f1f5f9;
+}
+
+html.dark .border-border {
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+html.dark img {
+  filter: none;
+}
+
+html.dark .text-navy,
+html.dark .text-navy-deep,
+html.dark .text-foreground,
+html.dark [class*="text-slate-7"],
+html.dark [class*="text-slate-8"],
+html.dark [class*="text-slate-9"],
+html.dark [class*="text-gray-7"],
+html.dark [class*="text-gray-8"],
+html.dark [class*="text-gray-9"] {
+  color: #e2e8f0;
+}
+
+html.dark [class*="text-muted"],
+html.dark [class*="text-slate-5"],
+html.dark [class*="text-slate-6"] {
+  color: #94a3b8;
+}
+
+html.dark .bg-sky-soft,
+html.dark [class*="bg-slate-5"],
+html.dark [class*="bg-slate-1"] {
+  background-color: #162238;
+  color: #e2e8f0;
+}

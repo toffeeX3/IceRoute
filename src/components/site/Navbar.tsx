@@ -5,6 +5,7 @@ import { useState } from "react";
 import { COMPANY, NAV } from "@/lib/site";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 
 export function Logo({ light }: { light?: boolean }) {
   return (
@@ -57,7 +58,9 @@ export function Navbar() {
               {t("Senin–Sabtu 07.00–21.00 WIB", "Mon–Sat 07:00–21:00 WIB")}
             </span>
           </div>
-          <LangSwitch />
+          <div className="flex items-center gap-2">
+  <LangSwitch />
+</div>
         </div>
       </div>
 

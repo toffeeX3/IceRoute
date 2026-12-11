@@ -5,6 +5,7 @@ import { SimpleBar, SimpleLine } from "@/components/site/Charts";
 import { AnchorHeading, Block, Card, PageHero, SimBadge, Stat, Timeline } from "@/components/site/ui";
 import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
+import caraKerjaHeroImg from "@/assets/cara-kerja.jpeg";
 
 export const Route = createFileRoute("/cara-kerja")({
   head: () => pageHead("Cara Kerja", "Alur layanan IceRoute dari pemesanan sampai serah terima, rantai pasok, kapasitas, dan pengendalian kualitas suhu."),
@@ -27,7 +28,29 @@ function Page() {
 
   return (
     <>
-      <PageHero eyebrow={t("Cara Kerja", "How It Works")} title={t("Dari freezer Anda ke freezer pelanggan", "From your freezer to your customer's freezer")} desc={t("Setiap paket dipindai, ditimbang, dan dicatat suhunya di tiap titik serah. Begini jalannya.", "Every parcel is scanned, weighed and temperature-logged at each handover. Here is how it runs.")} />
+      <section
+        className="relative isolate overflow-hidden bg-navy-gradient text-primary-foreground"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(10, 28, 56, 0.88) 0%, rgba(10, 28, 56, 0.62) 55%, rgba(10, 28, 56, 0.35) 100%), url(${caraKerjaHeroImg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center 35%",
+        }}
+      >
+        <div className="hero-in container-x py-16 sm:py-20">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-sky">
+            {t("Cara Kerja", "How It Works")}
+          </p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold sm:text-5xl">
+            {t("Dari freezer Anda ke freezer pelanggan", "From your freezer to your customer's freezer")}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-primary-foreground/85 sm:text-lg">
+            {t(
+              "Setiap paket dipindai, ditimbang, dan dicatat suhunya di tiap titik serah. Begini jalannya.",
+              "Every parcel is scanned, weighed, and temperature-logged at every handoff. Here is how it runs.",
+            )}
+          </p>
+        </div>
+      </section>
 
       <AnchorHeading k="operasi" desc={t("Proses, kapasitas, pemasok, persediaan, dan mutu yang menjaga rantai dingin tetap utuh.", "The processes, capacity, suppliers, inventory and quality that keep the cold chain unbroken.")} />
 

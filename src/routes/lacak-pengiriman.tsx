@@ -8,6 +8,7 @@ import { Block, Card, PageHero, SimBadge } from "@/components/site/ui";
 import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { findShipment, SHIPMENTS } from "@/lib/tracking";
+import trackingHeroImg from "@/assets/perjalanan.jpeg";
 
 export const Route = createFileRoute("/lacak-pengiriman")({
   validateSearch: (search: Record<string, unknown>): { resi?: string } => {
@@ -42,7 +43,26 @@ function Page() {
 
   return (
     <>
-      <PageHero eyebrow={t("Lacak Pengiriman", "Track Shipment")} title={t("Di mana paket saya, dan berapa suhunya?", "Where is my parcel, and how cold is it?")} desc={t("Masukkan nomor resi untuk melihat perjalanan paket dan catatan suhunya.", "Enter a tracking number to see your parcel's journey and its temperature log.")} />
+      <section
+        className="relative isolate overflow-hidden bg-navy-gradient text-primary-foreground"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(10, 28, 56, 0.88) 0%, rgba(10, 28, 56, 0.62) 55%, rgba(10, 28, 56, 0.35) 100%), url(${trackingHeroImg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center 30%",
+        }}
+      >
+        <div className="hero-in container-x py-16 sm:py-20">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-sky">
+            {t("Lacak Pengiriman", "Track Shipment")}
+          </p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold sm:text-5xl">
+            {t("Di mana paket saya, dan berapa suhunya?", "Where is my parcel, and how cold is it?")}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-primary-foreground/85 sm:text-lg">
+            {t("Masukkan nomor resi untuk melihat perjalanan paket dan catatan suhunya.", "Enter a tracking number to see your parcel's journey and its temperature log.")}
+          </p>
+        </div>
+      </section>
 
       <Block title={t("Masukkan nomor resi", "Enter a tracking number")}>
         <Card className="max-w-3xl">

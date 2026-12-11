@@ -4,6 +4,7 @@ import { HandHeart, Leaf, Scale, ShieldCheck, Users } from "lucide-react";
 import { AnchorHeading, Block, Card, PageHero, SimBadge } from "@/components/site/ui";
 import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
+import keberlanjutanHeroImg from "@/assets/keberlanjutan.jpeg";
 
 export const Route = createFileRoute("/keberlanjutan")({
   head: () => pageHead("Keberlanjutan", "Kode etik, program CSR, laporan ESG, dan target keberlanjutan IceRoute sebagai perusahaan logistik cold chain."),
@@ -14,8 +15,29 @@ function Page() {
   const { t } = useLang();
   return (
     <>
-      <PageHero eyebrow={t("Keberlanjutan", "Sustainability")} title={t("Menjaga dingin tanpa memanaskan bumi", "Keeping things cold without warming the planet")} desc={t("Rantai dingin memakai banyak energi. Kami bertanggung jawab atas dampaknya — pada lingkungan, pada orang, dan pada cara kami berbisnis.", "Cold chains use a lot of energy. We take responsibility for the impact — on the environment, on people and on how we do business.")} />
-
+      <section
+        className="relative isolate overflow-hidden bg-navy-gradient text-primary-foreground"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(10, 28, 56, 0.88) 0%, rgba(10, 28, 56, 0.62) 55%, rgba(10, 28, 56, 0.35) 100%), url(${keberlanjutanHeroImg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center 30%",
+        }}
+      >
+        <div className="hero-in container-x py-16 sm:py-20">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-sky">
+            {t("Keberlanjutan", "Sustainability")}
+          </p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold sm:text-5xl">
+            {t("Menjaga dingin tanpa memanaskan bumi", "Keeping the cold without warming the planet")}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-primary-foreground/85 sm:text-lg">
+            {t(
+              "Rantai dingin memakai banyak energi. Kami bertanggung jawab atas dampaknya — pada lingkungan, pada orang, dan pada cara kami berbisnis.",
+              "Cold chains use a lot of energy. We take responsibility for their impact — on the environment, on people, and on how we do business.",
+            )}
+          </p>
+        </div>
+      </section>
       <AnchorHeading k="esg" desc={t("Prinsip yang kami pegang, pilihan sulit yang kami hadapi, dan hasil yang kami ukur.", "The principles we hold, the hard choices we face and the results we measure.")} />
 
       <Block title={t("Kode etik", "Code of ethics")}>

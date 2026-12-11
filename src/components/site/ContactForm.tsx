@@ -1,41 +1,62 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
-import { FORMSPREE_ENDPOINT } from "@/lib/site";
 import { useLang } from "@/lib/i18n";
 
 const field =
   "w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-hidden transition focus:border-ring focus:ring-3 focus:ring-ring/25";
 
-/** Formspree-backed form. `subject` tags the message; `extra` adds form-specific fields. */
-export function ContactForm({ subject, extra, submitLabel }: { subject: string; extra?: ReactNode; submitLabel?: string }) {
+/** Web3Forms-backed form sending directly to pticeroute@gmail.com. */
+export function ContactForm({
+  subject,
+  extra,
+  submitLabel,
+}: {
+  subject: string;
+  extra?: ReactNode;
+  submitLabel?: string;
+}) {
   const { t } = useLang();
   const [busy, setBusy] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!FORMSPREE_ENDPOINT) {
-      toast.info(
-        t(
-          "Form belum terhubung ke Formspree. Pesan belum terkirim.",
-          "This form is not connected to Formspree yet. Your message was not sent.",
-        ),
-      );
-      return;
-    }
+    const payload = Object.fromEntries(new FormData(form).entries());
+
     setBusy(true);
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "d14c07ab-ccf8-46e1-b265-90a8580d69f7",
+          subject,
+          from_name: "IceRoute Website",
+          ...payload,
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || "Failed");
+
       form.reset();
-      toast.success(t("Terima kasih! Pesan Anda sudah terkirim.", "Thank you! Your message has been sent."));
+      toast.success(
+        t(
+          "Terima kasih! Pesan Anda sudah terkirim ke email kami.",
+          "Thank you! Your message has been sent to our email.",
+        ),
+      );
     } catch {
-      toast.error(t("Pesan gagal terkirim. Coba lagi sebentar lagi.", "Message failed to send. Please try again shortly."));
+      toast.error(
+        t(
+          "Pesan gagal terkirim. Coba lagi sebentar lagi.",
+          "Message failed to send. Please try again shortly.",
+        ),
+      );
     } finally {
       setBusy(false);
     }
@@ -43,7 +64,6 @@ export function ContactForm({ subject, extra, submitLabel }: { subject: string; 
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4">
-      <input type="hidden" name="_subject" value={subject} />
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-medium">
           {t("Nama lengkap", "Full name")}
