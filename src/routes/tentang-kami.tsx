@@ -85,11 +85,11 @@ function Page() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {TEAM.map((m, i) => {
             const bios = [
-              t("Strategi, pendanaan, dan hubungan mitra. Lulusan Manajemen.", "Strategy, fundraising and partner relations. Management graduate."),
-              t("Operasi hub, armada, dan mutu suhu. Lulusan Teknik Industri.", "Hub operations, fleet and temperature quality. Industrial Engineering graduate."),
-              t("NIM 1721626057", "Brand, partner acquisition and MSME community. Communications graduate."),
-              t("Keuangan, pajak, dan pengelolaan SDM. Lulusan Akuntansi.", "Finance, tax and people management. Accounting graduate."),
-              t("Sistem pelacakan, sensor suhu, dan aplikasi. Lulusan Informatika.", "Tracking system, temperature sensors and apps. Informatics graduate."),
+              t("Strategi, pendanaan, dan hubungan mitra.", "Strategy, fundraising and partner relations."),
+              t("Operasi hub, armada, dan mutu suhu.", "Hub operations, fleet and temperature quality."),
+              t("Merek, akuisisi mitra, dan komunitas UMKM.", "Brand, partner acquisition and MSME community."),
+              t("Pengelolaan SDM.", "People management."),
+              t("Keuangan, pajak.", "Finance, tax."),
             ];
             return (
               <Card key={m.name} className="p-5 text-center">
@@ -149,7 +149,12 @@ function Page() {
               <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-success" />{t("Kendaraan listrik untuk pengantaran jarak dekat.", "Electric vehicles for short-range delivery.")}</li>
               <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-success" />{t("Model sewa aset menggantikan kepemilikan.", "Asset leasing replacing ownership.")}</li>
             </ul>
-            <p className="mt-4 text-sm">{t("Pertumbuhan industri frozen food nasional: ", "National frozen food industry growth: ")}<Placeholder /></p>
+            <p className="mt-4 text-sm">
+  {t(
+    "Pertumbuhan industri frozen food nasional: diestimasi mencapai US$ 2,78 miliar (Kementerian UMKM, April 2026), dengan permintaan yang meningkat hingga 35% dalam dua tahun terakhir menurut Asosiasi Produsen Makanan Beku Indonesia (APMBI).",
+    "National frozen food industry growth: estimated at US$ 2.78 billion (Ministry of MSMEs, April 2026), with demand rising up to 35% over the past two years according to the Indonesian Frozen Food Producers Association (APMBI)."
+  )}
+</p>
           </Card>
         </div>
       </Block>
@@ -229,18 +234,62 @@ function Page() {
         <div className="flex flex-col items-center gap-3">
           <div className="rounded-xl border border-border bg-card px-6 py-3 text-center text-sm font-semibold">{t("RUPS & Komisaris", "Shareholders' Meeting & Commissioner")}</div>
           <div className="h-5 w-0.5 bg-ring" />
-          <div className="rounded-xl bg-navy px-8 py-3 text-center font-bold text-primary-foreground">CEO · {TEAM[0].name}</div>
+          <div className="rounded-xl bg-navy px-8 py-3 text-center font-bold text-primary-foreground">
+            <div>CEO · {TEAM[0].name}</div>
+            {/* Kalau CEO juga mau dikasih NIM, tinggal aktifkan baris di bawah: */}
+            <div className="mt-0.5 font-mono text-[11px] font-normal text-primary-foreground/75">NIM 1721626038</div>
+          </div>
           <div className="h-5 w-0.5 bg-ring" />
           <div className="grid w-full gap-4 border-t-2 border-ring pt-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { r: "COO", n: TEAM[1].name, u: [t("Supervisor Hub (1)", "Hub Supervisor (1)"), t("Staf gudang (4)", "Warehouse staff (4)"), t("Koordinator armada (1)", "Fleet coordinator (1)"), t("Kurir mitra (22)", "Partner couriers (22)")] },
-              { r: "CMO", n: TEAM[2].name, u: [t("Akuisisi mitra (2)", "Partner acquisition (2)"), t("Konten & komunitas (1)", "Content & community (1)"), t("Layanan pelanggan (2)", "Customer service (2)")] },
-              { r: "CFO/CHRO", n: TEAM[3].name, u: [t("Akuntansi & pajak (1)", "Accounting & tax (1)"), t("SDM & umum (1)", "HR & general affairs (1)")] },
-              { r: "CTO", n: TEAM[4].name, u: [t("Pengembang perangkat lunak (1)", "Software developer (1)")] },
+              {
+                r: "COO",
+                n: TEAM[1].name,
+                nim: "1721626070",
+                u: [
+                  t("Supervisor Hub (1)", "Hub Supervisor (1)"),
+                  t("Staf gudang (4)", "Warehouse staff (4)"),
+                  t("Koordinator armada (1)", "Fleet coordinator (1)"),
+                  t("Kurir mitra (22)", "Partner couriers (22)"),
+                ],
+              },
+              {
+                r: "CMO",
+                n: TEAM[2].name,
+                nim: "1721626057",
+                u: [
+                  t("Akuisisi mitra (2)", "Partner acquisition (2)"),
+                  t("Konten & komunitas (1)", "Content & community (1)"),
+                  t("Layanan pelanggan (2)", "Customer service (2)"),
+                ],
+              },
+              {
+                r: "CHRO",
+                n: TEAM[3].name,
+                nim: "1721626076",
+                u: [
+                  t("SDM & umum (1)", "HR & general affairs (1)"),
+                  t("Rekrutmen & pelatihan kurir (1)", "Courier recruitment & training (1)"),
+                  t("K3 & kepatuhan operasional (1)", "OHS & operational compliance (1)"),
+                ],
+              },
+              {
+                r: "CFO",
+                n: TEAM[4].name,
+                nim: "1721626050",
+                u: [
+                  t("Akuntansi & pajak (1)", "Accounting & tax (1)"),
+                  t("Penagihan & rekonsiliasi mitra (1)", "Partner billing & reconciliation (1)"),
+                  t("Pengendalian biaya & anggaran (1)", "Cost & budget control (1)"),
+                ],
+              },
             ].map((d) => (
               <div key={d.r} className="rounded-2xl border border-border bg-card p-4">
                 <p className="font-mono text-xs uppercase tracking-wider text-ring">{d.r}</p>
                 <p className="font-bold">{d.n}</p>
+                {d.nim ? (
+                  <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">NIM {d.nim}</p>
+                ) : null}
                 <ul className="mt-2 space-y-1 text-sm text-muted-foreground">{d.u.map((u) => (<li key={u}>└ {u}</li>))}</ul>
               </div>
             ))}

@@ -121,7 +121,12 @@ function Page() {
           <Card><h4 className="font-bold text-navy">{t("Finansial tidak langsung", "Indirect financial")}</h4><p className="mt-2 text-sm text-muted-foreground">{t("BPJS, THR, tunjangan makan dan pulsa, cuti tahunan 12 hari.", "BPJS, holiday allowance, meal and phone allowance, 12 days of annual leave.")}</p></Card>
           <Card><h4 className="font-bold text-navy">{t("Nonfinansial", "Non-financial")}</h4><p className="mt-2 text-sm text-muted-foreground">{t("Penghargaan “Penjaga Rantai” bulanan, jam kerja luwes untuk staf kantor, kesempatan naik jabatan dari dalam.", "Monthly “Chain Keeper” award, flexible hours for office staff, promotion from within.")}</p></Card>
         </div>
-        <p className="mt-5 text-sm">{t("Upah Minimum Provinsi DKI Jakarta yang berlaku: ", "Applicable DKI Jakarta provincial minimum wage: ")}<Placeholder /></p>
+        <p className="mt-4 text-sm text-muted-foreground">
+  {t(
+    "Upah Minimum Provinsi DKI Jakarta yang berlaku: Rp5.729.876 per bulan untuk tahun 2026, dan ditetapkan naik menjadi Rp6.136.941 per bulan untuk tahun 2027 (Pemprov DKI Jakarta, November 2026).",
+    "Applicable DKI Jakarta Provincial Minimum Wage (UMP): Rp5,729,876 per month for 2026, and set to rise to Rp6,136,941 per month for 2027 (DKI Jakarta Provincial Government, November 2026)."
+  )}
+</p>
       </Block>
 
       <Block title={t("Keselamatan dan hubungan kerja", "Safety and employment relations")}>

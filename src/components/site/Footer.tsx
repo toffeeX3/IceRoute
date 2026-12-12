@@ -77,11 +77,6 @@ export function Footer({ signedIn = false }: { signedIn?: boolean }) {
                 {t("Hubungi Kami", "Contact Us")}
               </Link>
             </li>
-            <li>
-              <Link to={signedIn ? "/admin" : "/auth"} className="text-primary-foreground/80 hover:text-primary-foreground hover:underline">
-                {signedIn ? t("Panel Admin", "Admin Panel") : t("Login Admin", "Admin Login")}
-              </Link>
-            </li>
           </ul>
         </div>
 

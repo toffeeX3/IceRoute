@@ -2,10 +2,12 @@ import graciaPhoto from "@/assets/gracia.jpeg";
 import karinaPhoto from "@/assets/karina.jpeg";
 import feliPhoto from "@/assets/feli.jpeg";
 import ivanPhoto from "@/assets/ivan.jpeg";
+import andiPhoto from "@/assets/andi.jpeg";
+
 // Single place for company facts so a rename or new contact detail changes everywhere.
 export const COMPANY = {
   brand: "IceRoute",
-  legalName: "PT IceRoute Logistik Nusantara",
+  legalName: "PT IceRoute",
   city: "Jakarta",
   addressLines: ["Jl. Raya Cakung Cilincing Km 2 No. 18", "Cakung, Jakarta Timur 13910"],
   phone: "0812-9022-0374",
@@ -24,11 +26,11 @@ export const FORMSPREE_ENDPOINT = "";
 type TeamMember = { name: string; role: string; photo: string };
 
 export const TEAM: readonly [TeamMember, TeamMember, TeamMember, TeamMember, TeamMember] = [
-  { name: "Gracia", role: "CEO", photo: "" },
-  { name: "Nadia Kusumawardhani", role: "COO", photo: "" },
+  { name: "Gracia Tira Karla", role: "CEO", photo: graciaPhoto },
+  { name: "Andi Muh Zauqwajdan", role: "COO", photo: andiPhoto },
   { name: "Feli Altifa Mahendra", role: "CMO", photo: feliPhoto },
-  { name: "Dimas Anggoro", role: "CFO/CHRO", photo: "" },
-  { name: "Yoga Firmansyah", role: "CTO", photo: "" },
+  { name: "Karina Surya", role: "CHRO", photo: karinaPhoto },
+  { name: "Ivan Ovic Ibrahim", role: "CFO", photo: ivanPhoto },
 ];
 
 export const NAV = [

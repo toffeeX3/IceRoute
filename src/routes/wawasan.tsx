@@ -121,7 +121,12 @@ function Page() {
             <h4 className="text-lg font-bold text-navy">{t("Fiskal", "Fiscal")}</h4>
             <p className="mt-2 text-sm text-muted-foreground">{t("Konsumsi pemerintah tumbuh 8,95% (yoy) pada triwulan III 2026 dan konsumsi rumah tangga 5,04%, didukung stimulus dan perlindungan sosial. UMKM beromzet tertentu dapat memakai PPh final 0,5%. Tarif listrik golongan bisnis B-2/TR tetap Rp1.444,70 per kWh.", "Government consumption grew 8.95% (yoy) in Q3 2026 and household consumption 5.04%, supported by stimulus and social protection. Qualifying MSMEs can use the 0.5% final income tax. The B-2/TR business electricity tariff stays at Rp1,444.70 per kWh.")}</p>
             <Source>{t("BPS dan Kementerian Keuangan, Triwulan III 2026; Kementerian Keuangan, PP No. 55 Tahun 2022; Kementerian ESDM/PLN, Triwulan IV 2026", "BPS and Ministry of Finance, Q3 2026; Ministry of Finance, Government Regulation No. 55 of 2022; Ministry of Energy/PLN, Q4 2026")}</Source>
-            <p className="mt-3 text-sm">{t("Realisasi defisit APBN 2026: ", "2026 state budget deficit realisation: ")}<Placeholder /></p>
+            <p className="mt-4 text-sm text-muted-foreground">
+  {t(
+    "Realisasi defisit APBN 2026: Rp464,7 triliun atau sekitar 1,80% terhadap PDB hingga akhir November 2026 (Kementerian Keuangan, Desember 2026).",
+    "2026 state budget (APBN) deficit realisation: Rp464.7 trillion or around 1.80% of GDP through late November 2026 (Ministry of Finance, December 2026)."
+  )}
+</p>
           </Card>
         </div>
       </Block>

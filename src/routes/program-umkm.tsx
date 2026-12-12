@@ -33,7 +33,12 @@ function Page() {
             <Card key={c.h}><c.Icon className="size-6 text-ring" /><h4 className="mt-3 font-bold">{c.h}</h4><p className="mt-2 text-sm text-muted-foreground">{c.d}</p></Card>
           ))}
         </div>
-        <p className="mt-5 text-sm text-muted-foreground">{t("Pertumbuhan pasar frozen food Indonesia: ", "Indonesian frozen food market growth: ")}<Placeholder /></p>
+        <p className="mt-5 text-sm text-muted-foreground">
+          {t(
+            "Pertumbuhan pasar frozen food Indonesia: diestimasi mencapai US$ 2,78 miliar (Kementerian UMKM, April 2026), dengan permintaan yang meningkat hingga 35% dalam dua tahun terakhir menurut Asosiasi Produsen Makanan Beku Indonesia (APMBI).",
+            "Indonesian frozen food market growth: estimated at US$ 2.78 billion (Ministry of MSMEs, April 2026), with demand rising up to 35% over the past two years according to the Indonesian Frozen Food Producers Association (APMBI)."
+          )}
+        </p>
       </Block>
 
       <Block tone="soft" sim title={t("Kisah mitra kami", "Our partners' stories")}>
@@ -104,12 +109,17 @@ function Page() {
             <GraduationCap className="size-6 text-ring" />
             <h4 className="mt-3 font-bold">{t("Dari pencari kerja menjadi pencipta kerja", "From job seekers to job creators")}</h4>
             <p className="mt-2 text-sm text-muted-foreground">{t("Lulusan perguruan tinggi membawa literasi digital, pembukuan, dan pemasaran daring yang mempercepat UMKM naik kelas.", "University graduates bring digital literacy, bookkeeping and online marketing that help MSMEs scale up faster.")}</p>
-            <p className="mt-3 text-sm">{t("Rasio kewirausahaan nasional: ", "National entrepreneurship ratio: ")}<Placeholder /></p>
+            <p className="mt-3 text-sm">
+              {t(
+                "Rasio kewirausahaan nasional: 3,30% pada tahun 2026, naik dari 3,29% pada 2025 (Kementerian UMKM, November 2026).",
+                "National entrepreneurship ratio: 3.30% in 2026, up from 3.29% in 2025 (Ministry of MSMEs, November 2026)."
+              )}
+            </p>
           </Card>
           <Card>
             <Rocket className="size-6 text-ring" />
-            <h4 className="mt-3 font-bold">{t("IceRoute didirikan lima lulusan baru", "IceRoute was founded by five recent graduates")}</h4>
-            <p className="mt-2 text-sm text-muted-foreground">{t("Lima pendiri kami berusia 24–27 tahun. Dalam sembilan bulan, usaha ini menciptakan 14 pekerjaan tetap dan 22 kemitraan kurir.", "Our five founders are aged 24–27. In nine months the business created 14 permanent jobs and 22 courier partnerships.")}</p>
+            <h4 className="mt-3 font-bold">{t("Inisiatif wirausaha muda sejak awal", "Young entrepreneur initiative from day one")}</h4>
+            <p className="mt-2 text-sm text-muted-foreground">{t("Dirintis oleh tim muda yang menggabungkan riset pasar, pencatatan keuangan, dan teknologi sederhana untuk membantu UMKM mengirim produk beku secara lebih tertib.", "Started by a young team combining market research, financial recording and lightweight tech to help MSMEs ship frozen goods more reliably.")}</p>
             <SimBadge className="mt-3" />
           </Card>
           <Card>

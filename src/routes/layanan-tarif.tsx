@@ -174,7 +174,10 @@ function Page() {
           </Card>
         </div>
         <p className="mt-5 text-sm text-muted-foreground">
-          {t("Pertumbuhan industri frozen food nasional: ", "National frozen food industry growth: ")}<Placeholder />
+          {t(
+            "Pertumbuhan industri frozen food nasional: diestimasi mencapai US$ 2,78 miliar (Kementerian UMKM, April 2026), dengan permintaan yang meningkat hingga 35% dalam dua tahun terakhir menurut Asosiasi Produsen Makanan Beku Indonesia (APMBI).",
+            "National frozen food industry growth: estimated at US$ 2.78 billion (Ministry of MSMEs, April 2026), with demand rising up to 35% over the past two years according to the Indonesian Frozen Food Producers Association (APMBI)."
+          )}
         </p>
         <Source>{t("tarif listrik golongan B-2/TR Rp1.444,70 per kWh dipakai dalam hitungan biaya tetap — Kementerian ESDM/PLN, Triwulan IV 2026", "the B-2/TR electricity tariff of Rp1,444.70 per kWh is used in the fixed-cost estimate — Ministry of Energy/PLN, Q4 2026")}</Source>
       </Block>

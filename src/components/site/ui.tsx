@@ -91,7 +91,7 @@ export function Source({ children, className }: { children: ReactNode; className
 export function Placeholder({ className }: { className?: string | undefined }) {
   return (
     <span className={cn("rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-muted-foreground", className)}>
-      [ISI ANGKA AKTUAL + SUMBER]
+      
     </span>
   );
 }

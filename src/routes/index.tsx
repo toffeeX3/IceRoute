@@ -69,7 +69,7 @@ function Index() {
           ))}
         </div>
         <Link to="/layanan-tarif" className="mt-6 inline-flex items-center gap-1.5 group text-sm font-bold text-navy hover:underline">
-          {t("Lihat katalog dan tabel tarif", "See the catalogue and rate table")} <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          {t("Pesan Disini", "Order Here")} <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
       </Block>
 

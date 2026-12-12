@@ -5,14 +5,17 @@ import { useState } from "react";
 import { COMPANY, NAV } from "@/lib/site";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import icerouteLogo from "@/assets/logo-notext.png";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 
 export function Logo({ light }: { light?: boolean }) {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2" aria-label={COMPANY.brand}>
-      <span className="flex size-9 items-center justify-center rounded-xl bg-navy text-sky">
-        <Snowflake className="size-5" />
-      </span>
+      <img
+        src={icerouteLogo}
+        alt={COMPANY.brand}
+        className="h-9 w-auto object-contain"
+      />
       <span className={cn("text-xl font-extrabold tracking-tight", light ? "text-primary-foreground" : "text-navy")}>
         Ice<span className="text-ring">Route</span>
       </span>
